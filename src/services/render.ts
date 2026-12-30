@@ -21,6 +21,9 @@ function layout(title: string, active: string, body: string) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${title}</title>
+  <meta name="description" content="RevOps Lead Router: a demonstration on sample data of lead enrichment gaps, routing conflicts and SLA misses." />
+  <link rel="canonical" href="https://revops.kineticgain.com${active === "/" ? "/" : active + "/"}" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111c2b'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23f4efe7'%3ER%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #071018;
@@ -379,6 +382,9 @@ function layout(title: string, active: string, body: string) {
       text-decoration: none;
       color: var(--muted);
     }
+    .sample-note { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    .shell > section, .grid > *, .hero > * { min-width: 0; }
+    .table-card { overflow-x: auto; }
     @media (max-width: 1180px) {
       .hero { grid-template-columns: 1fr; }
       .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -405,6 +411,7 @@ function layout(title: string, active: string, body: string) {
     <nav class="nav">${nav}</nav>
   </header>
   <main class="shell">
+    <p class="sample-note">Sample data. Every account, lead, score and success rate on this site is fictional and modelled for demonstration. None of it comes from a real company or CRM.</p>
     ${body}
     <footer class="footer">
       <span>RevOps Lead Router · revops.kineticgain.com</span>
