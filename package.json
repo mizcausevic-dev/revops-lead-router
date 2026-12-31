@@ -17,7 +17,7 @@
     "type": "git",
     "url": "git+https://github.com/mizcausevic-dev/revops-lead-router.git"
   },
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "type": "commonjs",
   "bugs": {
     "url": "https://github.com/mizcausevic-dev/revops-lead-router/issues"
