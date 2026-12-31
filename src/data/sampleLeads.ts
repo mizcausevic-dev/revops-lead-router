@@ -29,6 +29,7 @@ export interface RouteRule {
 export interface Bottleneck {
   name: string;
   impact: string;
+  leadIds: string[];
   blockedLeads: number;
   recommendation: string;
 }
@@ -139,19 +140,22 @@ export const bottlenecks: Bottleneck[] = [
   {
     name: "Ownership conflict between named-account and geo routing",
     impact: "Enterprise leads wait too long while queue ownership is manually resolved.",
-    blockedLeads: 7,
+    leadIds: ["L-10408"],
+    blockedLeads: 1,
     recommendation: "Introduce named-account precedence before geo round-robin evaluation."
   },
   {
     name: "Incomplete firmographic enrichment on partner referrals",
     impact: "Qualified referrals miss the first-touch SLA while data vendors fill missing fields.",
-    blockedLeads: 5,
+    leadIds: ["L-10413"],
+    blockedLeads: 1,
     recommendation: "Fallback to partner queue immediately and enrich asynchronously after assignment."
   },
   {
     name: "Over-routing content conversions into sales too early",
     impact: "SDR time is consumed by leads better suited for nurture until stronger intent appears.",
-    blockedLeads: 11,
+    leadIds: ["L-10419"],
+    blockedLeads: 1,
     recommendation: "Raise route threshold and inject behavior-based nurture before sales handoff."
   }
 ];
