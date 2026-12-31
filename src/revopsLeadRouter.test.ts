@@ -12,7 +12,15 @@ describe("revops-lead-router", () => {
 
   test("routing rules and bottlenecks stay commercially legible", () => {
     expect(routingRules().length).toBe(3);
-    expect(bottleneckLane().some((item) => item.blockedLeads >= 5)).toBe(true);
+    for (const lane of bottleneckLane()) {
+      expect(lane.blockedLeads).toBe(lane.leadIds.length);
+      expect(queue().map((lead) => lead.id)).toEqual(expect.arrayContaining(lane.leadIds));
+    }
+    expect(bottleneckLane().reduce((total, lane) => total + lane.blockedLeads, 0)).toBeLessThanOrEqual(summary().leadCount);
+  });
+
+  test("priority queue lists critical leads first", () => {
+    expect(queue().slice(0, 2).map((lead) => lead.account)).toEqual(["Atlas Retail Group", "Oak Street Advisors"]);
   });
 
   test("payload bundles the full operator surface", () => {

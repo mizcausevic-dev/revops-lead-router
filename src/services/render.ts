@@ -23,6 +23,11 @@ function layout(title: string, active: string, body: string) {
   <title>${title}</title>
   <meta name="description" content="RevOps Lead Router: a demonstration on sample data of lead enrichment gaps, routing conflicts and SLA misses." />
   <link rel="canonical" href="https://revops.kineticgain.com${active === "/" ? "/" : active + "/"}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="${title}" />
+  <meta property="og:description" content="A demonstration on sample data of lead enrichment gaps, routing conflicts and SLA misses." />
+  <meta property="og:url" content="https://revops.kineticgain.com${active === "/" ? "/" : active + "/"}" />
+  <meta property="og:image" content="https://kineticgain.com/site/og-image.jpg" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111c2b'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23f4efe7'%3ER%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
@@ -210,7 +215,7 @@ function layout(title: string, active: string, body: string) {
       border: 1px solid rgba(255,255,255,0.06);
       background: rgba(14, 24, 37, 0.9);
     }
-    .aside-card h3, .section h3, .table-card h3 {
+    .section h1, .aside-card h2, .section h2, .table-card h2 {
       margin: 0 0 10px;
       font: 700 30px/1.05 Georgia, serif;
       letter-spacing: -0.03em;
@@ -263,7 +268,7 @@ function layout(title: string, active: string, body: string) {
         rgba(16, 28, 43, 0.92);
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 18px 42px rgba(0,0,0,0.18);
     }
-    .depth-card h4 {
+    .depth-card h2 {
       margin: 8px 0 8px;
       font-size: 19px;
       line-height: 1.25;
@@ -289,7 +294,7 @@ function layout(title: string, active: string, body: string) {
       border: 1px solid rgba(255,255,255,0.07);
       background: rgba(16, 28, 43, 0.92);
     }
-    .card h4 {
+    .card h2, .card h3 {
       margin: 0 0 8px;
       font-size: 18px;
       line-height: 1.25;
@@ -460,7 +465,7 @@ function renderProductDepth() {
       .map(
         (card) => `<article class="depth-card">
           <div class="eyebrow">${card.label}</div>
-          <h4>${card.title}</h4>
+          <h2>${card.title}</h2>
           <p>${card.body}</p>
         </article>`
       )
@@ -493,13 +498,13 @@ export function renderOverview() {
           <div class="stat"><div class="stat-label">Leads tracked</div><span class="stat-value">${stats.leadCount}</span><div class="stat-copy">Modelled leads under active routing review.</div></div>
           <div class="stat"><div class="stat-label">Avg latency</div><span class="stat-value">${stats.averageLatencyMinutes}m</span><div class="stat-copy">Current queue drag before seller contact.</div></div>
           <div class="stat"><div class="stat-label">Inside SLA</div><span class="stat-value">${stats.routedWithinSla}</span><div class="stat-copy">Leads moving within the first-touch budget.</div></div>
-          <div class="stat"><div class="stat-label">Critical lanes</div><span class="stat-value">${stats.criticalCount}</span><div class="stat-copy">Leads already at direct revenue risk.</div></div>
+          <div class="stat"><div class="stat-label">Critical leads</div><span class="stat-value">${stats.criticalCount}</span><div class="stat-copy">Leads already at direct revenue risk.</div></div>
         </div>
       </div>
       <aside class="hero-aside">
         <div class="aside-card">
           <div class="eyebrow">Current pressure</div>
-          <h3>${stats.recommendation}</h3>
+          <h2>${stats.recommendation}</h2>
           <p>Routing quality is not just CRM hygiene. It is the difference between preserving expensive demand and quietly throwing it into the wrong queue.</p>
         </div>
         <div class="aside-card">
@@ -509,7 +514,7 @@ export function renderOverview() {
               .slice(0, 3)
               .map(
                 (item) =>
-                  `<li><strong>${item.name}</strong>${item.blockedLeads} blocked leads · ${item.recommendation}</li>`
+                  `<li><strong>${item.name}</strong>${item.blockedLeads} blocked ${item.blockedLeads === 1 ? "lead" : "leads"} · ${item.recommendation}</li>`
               )
               .join("")}
           </ul>
@@ -528,9 +533,9 @@ export function renderOverview() {
       </aside>
     </section>
     ${renderProductDepth()}
-    <section class="table-card">
+    <section class="table-card" tabindex="0" aria-label="Scrollable table">
       <div class="eyebrow">Priority queue</div>
-      <h3>Which leads need routing attention first</h3>
+      <h2>Which leads need routing attention first</h2>
       <p class="section-copy">These are the leads where fit, urgency, or ownership pressure make delay most expensive.</p>
       <table>
         <thead><tr><th>Lead</th><th>Segment</th><th>Reason</th><th>Risk</th></tr></thead>
@@ -545,13 +550,13 @@ export function renderOverview() {
     </section>
     <section class="section">
       <div class="eyebrow">Score bands</div>
-      <h3>Offer the right motion instead of forcing every lead into sales</h3>
+      <h2>Offer the right motion instead of forcing every lead into sales</h2>
       <p class="section-copy">Good routing protects conversion by sending each lead into the motion it has actually earned.</p>
       <div class="grid" style="margin-top:18px;">
         ${scoreBands()
           .map(
             (band) =>
-              `<article class="card"><div class="eyebrow">${band.band}</div><h4>${band.leadCount} leads</h4><p>${band.meaning}</p></article>`
+              `<article class="card"><div class="eyebrow">${band.band}</div><h3>${band.leadCount} ${band.leadCount === 1 ? "lead" : "leads"}</h3><p>${band.meaning}</p></article>`
           )
           .join("")}
       </div>
@@ -565,10 +570,10 @@ export function renderQueue() {
     "/queue",
     `<section class="section">
       <div class="eyebrow">Lead queue</div>
-      <h3>The live queue should show where money gets lost</h3>
+      <h1>The live queue should show where money gets lost</h1>
       <p class="section-copy">Every row explains not just who the lead is, but why it belongs in that lane and what should happen next.</p>
     </section>
-    <section class="table-card">
+    <section class="table-card" tabindex="0" aria-label="Scrollable table">
       <table>
         <thead><tr><th>Lead</th><th>Source</th><th>Owner</th><th>Latency</th><th>Next Action</th><th>Risk</th></tr></thead>
         <tbody>
@@ -589,11 +594,11 @@ export function renderRoutingRules() {
     "/routing-rules",
     `<section class="section">
       <div class="eyebrow">Routing policy</div>
-      <h3>Routing logic should be legible to marketing, sales, and ops</h3>
+      <h1>Routing logic should be legible to marketing, sales, and ops</h1>
       <p class="section-copy">This lane translates enrichment and score posture into queues, not black-box assignments.</p>
     </section>
     <div class="grid two" style="margin-top:22px;">
-      <section class="table-card">
+      <section class="table-card" tabindex="0" aria-label="Scrollable table">
         <table>
           <thead><tr><th>Rule</th><th>Trigger</th><th>Target Queue</th><th>Median Latency</th></tr></thead>
           <tbody>
@@ -607,15 +612,20 @@ export function renderRoutingRules() {
       </section>
       <section class="section">
         <div class="eyebrow">What good looks like</div>
-        <h3>Rule clarity beats more headcount</h3>
+        <h2>Rule clarity beats more headcount</h2>
         <div class="grid" style="grid-template-columns:1fr; margin-top:18px;">
-          <article class="card"><h4>Named-account precedence</h4><p>When routing rules conflict, the account strategy should win before geography or round-robin logic.</p></article>
-          <article class="card"><h4>Async enrichment fallback</h4><p>Do not hold a qualified lead hostage while a data provider fills in secondary fields.</p></article>
-          <article class="card"><h4>Growth lane integrity</h4><p>Self-serve or nurture paths should feel intentional, not like discarded lower-value leads.</p></article>
+          <article class="card"><h3>Named-account precedence</h3><p>When routing rules conflict, the account strategy should win before geography or round-robin logic.</p></article>
+          <article class="card"><h3>Async enrichment fallback</h3><p>Do not hold a qualified lead hostage while a data provider fills in secondary fields.</p></article>
+          <article class="card"><h3>Growth lane integrity</h3><p>Self-serve or nurture paths should feel intentional, not like discarded lower-value leads.</p></article>
         </div>
       </section>
     </div>`
   );
+}
+
+// A lane is critical when any lead it blocks is critical in the queue.
+function laneRisk(leadIds: string[]) {
+  return queue().some((lead) => leadIds.includes(lead.id) && lead.risk === "critical") ? "critical" : "watch";
 }
 
 export function renderBottlenecks() {
@@ -624,13 +634,13 @@ export function renderBottlenecks() {
     "/bottlenecks",
     `<section class="section">
       <div class="eyebrow">Revenue friction</div>
-      <h3>The question is not “how many leads,” it is “where does the route break?”</h3>
+      <h1>The question is not “how many leads,” it is “where does the route break?”</h1>
       <p class="section-copy">These bottlenecks are modeled as policy defects, data defects, or ownership defects so the fix is obvious.</p>
     </section>
     <div class="grid two" style="margin-top:22px;">
       ${bottleneckLane()
         .map(
-          (item) => `<article class="card"><div class="eyebrow">Blocked leads: ${item.blockedLeads}</div><h4>${item.name}</h4><p>${item.impact}</p><div class="tag ${item.blockedLeads >= 7 ? "critical" : "watch"}">${item.blockedLeads >= 7 ? "critical" : "watch"}</div><p style="margin-top:12px;">${item.recommendation}</p></article>`
+          (item) => `<article class="card"><div class="eyebrow">Blocked leads: ${item.blockedLeads}</div><h2>${item.name}</h2><p>${item.impact}</p><div class="tag ${laneRisk(item.leadIds)}">${laneRisk(item.leadIds)}</div><p style="margin-top:12px;">${item.recommendation}</p></article>`
         )
         .join("")}
     </div>`
@@ -643,7 +653,7 @@ export function renderVerification() {
     "/verification",
     `<section class="section">
       <div class="eyebrow">Verification</div>
-      <h3>What this repo proves about routing integrity and conversion protection</h3>
+      <h1>What this repo proves about routing integrity and conversion protection</h1>
       <div class="grid" style="grid-template-columns:1fr; margin-top:18px;">
         ${verification().map((item) => `<article class="card"><p>${item}</p></article>`).join("")}
       </div>
@@ -657,16 +667,16 @@ export function renderDocs() {
     "/docs",
     `<section class="section">
       <div class="eyebrow">Docs</div>
-      <h3>A control plane for revenue routing, not just CRM decoration</h3>
+      <h1>A control plane for revenue routing, not just CRM decoration</h1>
       <p class="section-copy">This repo models the operational layer between demand capture and the first seller action: enrichment, score interpretation, queue assignment, ownership conflict handling, and SLA protection.</p>
       ${renderProductDepth()}
       <div class="grid two" style="margin-top:18px;">
         <article class="card">
-          <h4>Routes</h4>
+          <h2>Routes</h2>
           <p><code>/</code> · <code>/queue</code> · <code>/routing-rules</code> · <code>/bottlenecks</code> · <code>/verification</code> · <code>/docs</code></p>
         </article>
         <article class="card">
-          <h4>APIs</h4>
+          <h2>APIs</h2>
           <p><code>/api/dashboard/summary</code> · <code>/api/queue</code> · <code>/api/routing-rules</code> · <code>/api/bottlenecks</code> · <code>/api/verification</code> · <code>/api/sample</code></p>
         </article>
       </div>

@@ -16,8 +16,10 @@ export function summary() {
   };
 }
 
+const riskOrder = { critical: 0, watch: 1, healthy: 2 } as const;
+
 export function queue() {
-  return leadRecords;
+  return [...leadRecords].sort((a, b) => riskOrder[a.risk] - riskOrder[b.risk] || b.latencyMinutes - a.latencyMinutes);
 }
 
 export function routingRules() {
