@@ -452,11 +452,6 @@ function renderProductDepth() {
       label: "Technical proof",
       title: "What is inspectable",
       body: "The repo exposes queue records, routing rules, bottleneck lanes, JSON endpoints, prerendered pages, screenshots, and verification checks so the routing posture can be reviewed."
-    },
-    {
-      label: "Portfolio pattern",
-      title: "What these repos have in common",
-      body: "Each Kinetic Gain surface turns an invisible operating failure into named owners, measurable pressure, evidence artifacts, and a board-readable next action."
     }
   ];
 

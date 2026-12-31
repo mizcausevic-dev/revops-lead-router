@@ -14,6 +14,19 @@ import { bottleneckLane, payload, queue, routingRules, summary, verification } f
 const root = path.resolve(process.cwd(), "site");
 const domain = "revops.kineticgain.com";
 
+const descriptions: Record<string, string> = {
+  "queue/index.html": "Sample lead queue with owner, status and enrichment gaps, on sample data.",
+  "routing-rules/index.html": "Sample lead routing rules and their conflicts, on sample data.",
+  "bottlenecks/index.html": "Speed-to-lead and routing bottlenecks in the sample queue.",
+  "verification/index.html": "What this demonstration does and does not claim about its sample lead data.",
+  "docs/index.html": "Routes and JSON payloads of the RevOps Lead Router sample.",
+};
+
+function describe(route: string, html: string) {
+  const text = descriptions[route.replace(/\\/g, "/")];
+  return text ? html.replace(/((?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*"/g, `$1${text}"`) : html;
+}
+
 async function write(relativePath: string, content: string) {
   const target = path.join(root, relativePath);
   await mkdir(path.dirname(target), { recursive: true });
@@ -31,7 +44,7 @@ async function main() {
   ];
 
   for (const page of pages) {
-    await write(page.route, page.html);
+    await write(page.route, describe(page.route, page.html));
   }
 
   const json = [
@@ -47,6 +60,9 @@ async function main() {
     await write(item.route, `${JSON.stringify(item.data, null, 2)}\n`);
   }
 
+  await write("404.html", `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | RevOps Lead Router</title><style>:root{color-scheme:light dark}body{font-family:system-ui,sans-serif;max-width:36rem;margin:15vh auto;padding:0 24px;line-height:1.5}a{color:inherit}</style></head><body><main><h1>Page not found</h1><p><a href="/">Back to the RevOps Lead Router overview</a></p></main></body></html>
+`);
   await write("CNAME", `${domain}\n`);
   await write("robots.txt", `User-agent: *\nAllow: /\nSitemap: https://${domain}/sitemap.xml\n`);
   await write(
